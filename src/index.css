@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical-themed color palette */
+    --primary: 210 79% 46%; /* Medical Blue #1976d2 */
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 210 79% 60%;
+    --primary-dark: 210 79% 35%;
+    
+    --secondary: 122 39% 49%; /* Health Green #2e7d32 */
+    --secondary-foreground: 0 0% 98%;
+    --secondary-light: 122 39% 60%;
+    --secondary-dark: 122 39% 35%;
+    
+    --accent: 33 100% 48%; /* Warning Orange #f57c00 */
+    --accent-foreground: 0 0% 9%;
+    --accent-light: 33 100% 60%;
+    
+    --background: 0 0% 98%; /* Light Gray #fafafa */
+    --foreground: 0 0% 13%; /* Dark Gray #212121 */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 210 79% 46%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --radius: 0.5rem;
+    
+    /* Medical-specific colors */
+    --medical-success: 122 39% 49%;
+    --medical-warning: 33 100% 48%;
+    --medical-error: 0 84% 60%;
+    --medical-info: 210 79% 46%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-medical: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    
+    /* Shadows */
+    --shadow-medical: 0 4px 12px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.1);
+    --shadow-dropdown: 0 8px 24px hsl(0 0% 0% / 0.12);
+    
+    /* Transitions */
+    --transition-medical: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --primary: 210 79% 55%;
+    --primary-foreground: 0 0% 9%;
+    --primary-light: 210 79% 65%;
+    --primary-dark: 210 79% 40%;
+    
+    --secondary: 122 39% 55%;
+    --secondary-foreground: 0 0% 9%;
+    
+    --accent: 33 100% 55%;
+    --accent-foreground: 0 0% 9%;
+    
+    --background: 0 0% 9%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 98%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 210 79% 55%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .medical-gradient {
+    background: var(--gradient-medical);
+  }
+  
+  .medical-shadow {
+    box-shadow: var(--shadow-medical);
+  }
+  
+  .medical-transition {
+    transition: var(--transition-medical);
+  }
+  
+  .card-medical {
+    @apply bg-card border border-border rounded-lg shadow-lg medical-transition hover:shadow-xl;
+  }
+  
+  .btn-medical {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 medical-transition;
+  }
+  
+  .btn-medical-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 medical-transition;
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+
+
